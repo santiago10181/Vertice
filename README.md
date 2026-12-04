@@ -327,7 +327,7 @@ hero: {
 }
 ```
 
-**Comportamiento:** reproduce el clip principal de 10 s, luego el de 5 s y vuelve al principal; ambos videos en silencio y dentro del mismo Hero. Si dejas la propiedad `outroMp4` desactivada, se repite únicamente el video de 10 segundos. El segundo clip de la V **no está incluido**, porque aún no se ha proporcionado el archivo generado.
+**Comportamiento desde V19:** reproduce el clip principal de 10 s, luego el cierre de 5 s si está configurado, y se detiene en el último fotograma. Ambos videos se reproducen en silencio. El segundo clip de la V **no está incluido**, porque aún no se ha proporcionado el archivo generado.
 
 El reproductor dispone de controles de pausa y reproducción, además de imagen alternativa si falla la carga. Si el dispositivo solicita reducir movimiento, se muestra el poster y no se inicia el video.
 
@@ -414,3 +414,43 @@ Se comprobó la sintaxis de los módulos JS/JSX, las importaciones locales y los
 - Ajusta duraciones, distancia y easing en `src/styles/motion.css`. No se añadieron dependencias.
 
 **Actualización de una instalación existente:** utiliza el ZIP de actualización parcial (solo archivos de `src/` y la prueba nueva) para conservar tu `package.json`, `pnpm-lock.yaml`, videos y ajustes locales. Si usas el proyecto completo, no sustituyas los manifiestos de tu repositorio ya sincronizado; si cambian dependencias, ejecuta `pnpm install --no-frozen-lockfile` y confirma ambos archivos. No es necesario actualizar el lockfile con el parche de animación.
+
+# V18 — Entrada cinematográfica del Hero
+
+Sobre V17, reemplaza únicamente `src/styles/motion.css`. Conserva tu package.json, pnpm-lock.yaml, video y demás cambios locales.
+
+- El contenedor completo pasa de escala .93 a 1 durante 2400 ms.
+- Pausa inicial de 120 ms con `backwards` para evitar saltos.
+- Curva ease-in-out específica del Hero: cubic-bezier(.42, 0, .58, 1), para que el movimiento sea perceptible durante más tiempo.
+- Navbar fija, texto escalonado y otras rutas sin cambios. Se conserva prefers-reduced-motion.
+- El poster permite percibir la expansión incluso si el video tarda en reproducirse. No se retrasa ni bloquea la carga del video.
+
+Ejecuta `pnpm dev` y recarga Inicio. Antes de publicar ejecuta `pnpm build`. No se necesitan nuevas dependencias.
+
+## V19 — Hero sincronizado y sin loop
+
+- El contenedor conserva el zoom de .93 a 1 durante 2400 ms con ease-in-out. El estado `waiting` muestra el poster y el contenido; `onPlaying` dispara en la misma actualización de React la entrada del contenedor y la visibilidad del video, sin fade adicional ni delay CSS.
+- `preload="auto"`; el MP4 incluido ya tiene sus metadatos al principio (fast start). No se puede garantizar un inicio instantáneo en redes lentas. Si no comienza en 2500 ms, se completa el zoom con el poster y se cancela el autoplay tardío; se conserva el botón manual cuando hay datos disponibles.
+- No hay atributo `loop`. El video permanece montado en su último fotograma al terminar. El outro opcional se reproduce una vez. Si se vuelve a Inicio sin recargar después de iniciar el video, se muestra `finalPoster` (un fotograma real del MP4 principal incluido); el usuario puede reproducirlo manualmente. Si cambias el video o añades un outro, actualiza ese recurso con el fotograma final correspondiente.
+- `site.hero.video.replayAfterMs: 0` reproduce una vez por carga del documento. Usa `120_000` para repetir dos minutos después de finalizar la secuencia, mientras la ruta siga montada y la pestaña esté visible al vencer el plazo. La repetición no vuelve a animar el contenedor. El temporizador se limpia al salir de la ruta; una repetición omitida por pestaña oculta no se reprograma.
+- `useHeroPlayback.js` concentra eventos, temporizadores y estado; `HeroBackgroundVideo.jsx` representa el video y su botón; `Hero.jsx` recibe el estado de entrada. Se conserva la preferencia de movimiento reducido y las animaciones de las otras rutas.
+- Copia el parche V19 sobre V18 conservando tu `package.json`, `pnpm-lock.yaml`, video y personalizaciones. Si modificaste `site.js`, incorpora solamente las tres propiedades nuevas de `hero.video`.
+
+Prueba `pnpm dev`, recarga Inicio, comprueba el final y la navegación de ida y vuelta. Antes de publicar, ejecuta `pnpm test` y `pnpm build`.
+
+## V20 — Hero sin destello y responsive
+
+- Inicio normal: negro de fondo y reproducción del MP4 desde su primer cuadro, sin `poster` HTML, sin imagen detrás ni fade de opacidad. El zoom comienza en `playing`.
+- Si a los 2,5 s el video todavía no arranca, el panel llega a tamaño completo sin esperar indefinidamente. La carga y el autoplay siguen activos; no se fuerza el poster antiguo. Si falla, o el visitante solicita movimiento reducido, se puede usar el respaldo configurado.
+- En escritorio se mantiene la portada inmersiva; el video usa `object-position: right center`. En pantallas de hasta 1100px o en orientación vertical, la zona de video conserva el 16:9 con `object-fit: contain` y el texto queda debajo, sin recortar ni tapar el logo. La navbar sigue fija.
+- Al finalizar se mantiene el último cuadro. Al abandonar Inicio después de reproducir, se intenta conservar el cuadro real del video en memoria para la vuelta. No se añade loop ni se modifica el tiempo de repetición.
+- El parche no incluye `package.json`, `pnpm-lock.yaml`, `site.js`, el MP4 ni los posters: conserva tus archivos actuales. Si has cambiado el video, actualiza también `public/images/hero-final.webp` para que el respaldo de accesibilidad/error coincida con el nuevo clip. El ZIP completo conserva el video de V19, que puede ser distinto al de tu proyecto.
+- Para exportar el fotograma final del video local (si tienes FFmpeg): `ffmpeg -sseof -0.1 -i public/videos/hero.mp4 -frames:v 1 -c:v libwebp -quality 90 -y public/images/hero-final.webp`.
+
+## V21 — Hero integrado en todos los dispositivos
+
+- El video vuelve a ser un fondo absoluto de todo el Hero en escritorio, tablet y móvil. El texto y el CTA permanecen superpuestos; el contenido puede aumentar la altura del Hero sin recortarse.
+- `hero.css` concentra el encuadre (`--hero-focus` y `--hero-focus-mobile`) y el degradado responsive. Se usa `object-fit: cover`: el video panorámico puede recortarse en pantallas verticales; ajustar el punto focal si se sustituye el MP4. El valor móvil inicial prioriza el lado derecho.
+- Eliminados el botón de pausa/reproducción y su lógica manual. Se conserva autoplay silenciado, sin loop, el zoom de V20 sincronizado, el último cuadro y la opción de repetición configurada previamente (desactivada por defecto). Si el navegador rechaza expresamente autoplay, se muestra el respaldo; durante una carga normal no se muestra ningún póster.
+- Se conserva la preferencia de movimiento reducido. Sin botón de pausa, para accesibilidad se recomienda que el movimiento real dure como máximo cinco segundos (el resto puede ser un fotograma estático).
+- Para aplicar el parche V21, copiar sus archivos en el proyecto V20. No reemplaza el video, la configuración personalizada, las dependencias ni el lockfile.
