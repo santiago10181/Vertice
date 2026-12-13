@@ -6,14 +6,18 @@ import { ServicesSection } from '../components/ServicesSection.jsx';
 import { ContactCtaSection } from '../components/ContactCtaSection.jsx';
 
 export function ServicesPage() {
-  const [params] = useSearchParams();
-  const initialServiceId = findService(params.get('servicio'))?.id;
-
+  const [params, setParams] = useSearchParams();
+  const selected = findService(params.get('servicio'))?.id;
+  function selectService(id) {
+    const next = new URLSearchParams(params);
+    next.set('servicio', id);
+    setParams(next, { preventScrollReset: true });
+  }
   return (
     <>
       <PageHeading {...site.pages.services} />
-      <ServicesSection key={initialServiceId ?? 'default'} {...site.services} initialServiceId={initialServiceId} />
-      <ContactCtaSection {...site.contactCta} />
+      <ServicesSection {...site.services} initialServiceId={selected} onSelect={selectService} />
+      <ContactCtaSection {...site.contactCta} preferredService={selected ?? site.services.items[0].id} />
     </>
   );
 }

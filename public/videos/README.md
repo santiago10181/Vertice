@@ -1,8 +1,5 @@
-# Videos para la portada
+# Video de Vértice
 
-- `hero.mp4`: video principal de 10 segundos incluido, extraído del archivo que compartiste y sin audio.
-- `hero-outro.mp4`: opcional, agrega el cierre de 5 segundos con la V blanca.
+`hero.mp4` es la pieza original de unos 10 segundos sin audio. Está disponible en la portada mediante «Ver video». El reproductor nativo permite pausar, desplazarse y volver a reproducirlo. Al cerrar la ventana, React desmonta el video.
 
-Para activar el cierre agrega `outroMp4: '/videos/hero-outro.mp4'` al objeto `site.hero.video` en `src/config/site.js`. Desde V19, el clip principal y el cierre opcional se reproducen una sola vez por carga del documento. Para repetir dos minutos después del final, configura `replayAfterMs: 120_000`. Si reemplazas el video o agregas el cierre, actualiza también `public/images/hero-final.webp` con el fotograma final.
-
-Formato recomendado: H.264 / MP4, 1920x1080, sin audio.
+La referencia, junto con el texto de duración, se edita en `src/config/site.js`. Si cambia la duración, actualiza el texto del botón. La portada inicial usa la pieza WebP del prisma para que la descarga del video quede a elección del visitante.

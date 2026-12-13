@@ -7,7 +7,6 @@ import { site } from '../src/config/site.js';
 import { ServicesSection } from '../src/components/ServicesSection.jsx';
 import { Header } from '../src/components/Header.jsx';
 import { Hero } from '../src/components/Hero.jsx';
-import { HeroBackgroundVideo } from '../src/components/HeroBackgroundVideo.jsx';
 import { Brand } from '../src/components/Brand.jsx';
 import { Button } from '../src/components/Button.jsx';
 import { IntroSection } from '../src/components/IntroSection.jsx';
@@ -24,7 +23,7 @@ const html = (element, path = "/") => renderToStaticMarkup(<MemoryRouter initial
 describe('Landing Vértice: JSX, DRY y arquitectura', () => {
   it('integra la sección de servicios inmediatamente después del hero', () => {
     const out = html(<App />);
-    const ids = ['inicio', 'servicios', 'nosotros', 'por-que', 'plataforma', 'contacto', 'pie-de-pagina'];
+    const ids = ['inicio', 'servicios', 'plataforma', 'por-que', 'nosotros', 'contacto', 'pie-de-pagina'];
     for (const id of ids) expect(out).toContain(`id="${id}"`);
     expect(ids.map((id) => out.indexOf(`id="${id}"`))).toEqual([...ids.map((id) => out.indexOf(`id="${id}"`))].sort((a, b) => a - b));
   });
@@ -42,25 +41,26 @@ describe('Landing Vértice: JSX, DRY y arquitectura', () => {
     expect(out).toContain('aria-expanded="false"');
     expect(out).toContain('id="navegacion-principal"');
     expect(out).toContain('Servicios');
-    expect(out).toContain('border-solid border-white');
+    expect(out).toContain('aria-controls="navegacion-principal"');
+    expect(out).toContain('aria-label="Abrir navegación"');
   });
   it('el hero conserva un video configurable y su título', () => {
     const out = html(<Hero hero={site.hero} />);
-    expect(out).toContain('Inteligencia que');
-    expect(out).toContain('transforma negocios');
-    expect(out).toContain('EXPLORAR SOLUCIONES');
+    expect(out).toContain('Transformamos');
+    expect(out).toContain('tiempo en valor.');
+    expect(out).toContain('Probar la demo');
+    expect(out).toContain('href="/#plataforma"');
     expect(site.hero.video.mp4).toBe('/videos/hero.mp4');
     expect(existsSync('public/videos/hero.mp4')).toBe(true);
-    expect(site.hero.video.replayAfterMs).toBe(0);
-    expect(existsSync(`public${site.hero.video.finalPoster}`)).toBe(true);
+    expect(existsSync('public' + site.hero.artwork)).toBe(true);
   });
-  it('no muestra el poster antiguo ni carga video cuando SSR desconoce la preferencia de movimiento', () => {
-    const out = html(<HeroBackgroundVideo video={site.hero.video} />);
-    expect(out).not.toContain('hero-poster.jpg');
-    expect(out).not.toContain('hero-final.webp');
-    expect(out).toContain('hero-media-surface');
-    expect(out).not.toContain('hero-playback-control');
-    expect(out).not.toContain('<button');
+  it('presenta la V al cargar y reserva el video para una petición explícita', () => {
+    const out = html(<Hero hero={site.hero} />);
+    expect(out).toContain('aria-haspopup="dialog"');
+    expect(out).toContain('Ver video');
+    expect(out).toContain('vertice-prisma.webp');
+    expect(out.toLowerCase()).toContain('fetchpriority="high"');
+    expect(out).not.toContain('hero.mp4');
     expect(out).not.toContain('<video');
   });
   it('la nueva sección muestra los cuatro títulos, con el primero seleccionado', () => {
@@ -74,7 +74,7 @@ describe('Landing Vértice: JSX, DRY y arquitectura', () => {
     const out = html(<ServicesSection {...site.services} />);
     expect(out.match(/<img\b/g)).toHaveLength(1);
     expect(out).toContain('ai-agents.webp');
-    expect(out).toContain('CONVERSEMOS SOBRE TU PROYECTO');
+    expect(out).toContain('Planear mi proyecto');
   });
   it('los servicios se configuran desde site.js y tienen imágenes WebP disponibles', () => {
     for (const item of site.services.items) {
@@ -97,18 +97,22 @@ describe('Landing Vértice: JSX, DRY y arquitectura', () => {
   it('IntroSection mantiene imagen independiente y descripción', () => {
     const out = html(<IntroSection {...site.intro} />);
     expect(out).toContain('vertice-team.webp');
-    expect(out).toContain('Creamos tecnología');
+    expect(out).toContain('Empezamos por una sola tarea');
   });
-  it('ProblemSection conserva estadísticas sin afirmaciones de terceros', () => {
+  it('propone un escenario de tiempo editable y explica el cálculo', () => {
     const out = html(<ProblemSection {...site.problem} />);
-    expect(out.match(/<dt\b/g)).toHaveLength(2);
-    expect(out).toContain('04');
-    expect(out).not.toContain('$130bn');
+    expect(out.match(/type="range"/g)).toHaveLength(3);
+    expect(out).toContain('40 h');
+    expect(out).toContain('Estimación según tus valores');
+    expect(out).toContain('revisión');
   });
-  it('PlatformSection reutiliza cuatro FeatureCards con SVG', () => {
+  it('permite elegir entre tres simulaciones de Workspace', () => {
     const out = html(<PlatformSection {...site.platform} />);
-    expect(out.match(/<li\b/g)).toHaveLength(4);
-    expect(out.match(/<svg\b/g)).toHaveLength(5); // 4 iconos + flecha del CTA
+    expect(out.match(/aria-controls="demo-panel"/g)).toHaveLength(3);
+    expect(out.match(/aria-pressed="true"/g)).toHaveLength(1);
+    expect(out).toContain('Simulación');
+    expect(out).toContain('Datos ficticios');
+    expect(out).toContain('Ejecutar agente');
   });
   it('FeatureCard acepta textos y props', () => {
     const out = html(<FeatureCard title="A & B" description="Hola" />);
@@ -118,13 +122,14 @@ describe('Landing Vértice: JSX, DRY y arquitectura', () => {
     const out = html(<Button label="<img onerror=alert(1)>" href="#contacto" variant="dark" />);
     expect(out).toContain('&lt;img');
     expect(out).not.toContain('<img onerror');
-    expect(out).toContain('bg-brand-dark');
+    expect(out).toContain('primary-link--dark');
   });
   it('ContactCtaSection muestra destino del contacto y mensaje', () => {
     const out = html(<ContactCtaSection {...site.contactCta} />);
-    expect(out).toContain('bg-brand-olive');
-    expect(out).toContain('HABLEMOS DE TU PROYECTO');
-    expect(out).toContain('Pronto podrás escribirnos');
+    expect(out).toContain('id="contacto"');
+    expect(out).toContain('Crear resumen');
+    expect(out).not.toContain('Pronto podrás escribirnos');
+    expect(out).not.toContain('href="/#pie-de-pagina"');
   });
   it('FooterColumn no convierte enlaces sin href en enlaces rotos', () => {
     const out = html(<FooterColumn title="Ejemplo" links={[{label:'Con destino',href:'#servicios'},{label:'Sin destino'}]} />);
@@ -132,7 +137,7 @@ describe('Landing Vértice: JSX, DRY y arquitectura', () => {
   });
   it('Footer mantiene columnas y copyright', () => {
     const out = html(<Footer {...site.footer} brandName={site.brand.name} home={site.brand.home} />);
-    expect(out.match(/<h3\b/g)).toHaveLength(4);
+    expect(out.match(/<h3\b/g)).toHaveLength(site.footer.columns.length);
     expect(out).toContain('© 2026 Vértice');
   });
 });
@@ -141,8 +146,8 @@ describe('Landing Vértice: JSX, DRY y arquitectura', () => {
 describe('React Router: páginas y navegación', () => {
   it.each([
     ['/', 'hero-title'],
-    ['/quienes-somos', 'Construimos el futuro digital de las empresas.'],
-    ['/servicios', 'El siguiente nivel de tu tecnología.'],
+    ['/quienes-somos', site.pages.about.title],
+    ['/servicios', site.pages.services.title],
     ['/noticias', 'NOTICIAS Y PERSPECTIVAS'],
   ])('renderiza %s con un layout compartido y enlace activo', (path, expected) => {
     const out = html(<App />, path);

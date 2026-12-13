@@ -8,7 +8,7 @@ export function FeatureCard({
 }) {
   return (
     <li className="flex min-h-[214px] min-w-0 flex-col rounded-xl border border-white/15 bg-brand-light px-[23px] py-[22px] text-brand-dark max-[600px]:min-h-[210px]">
-      <div className="mb-6 text-brand-olive"><FeatureIcon name={icon} /></div>
+      <div className="mb-6 text-brand-blue"><FeatureIcon name={icon} /></div>
       <div className="mt-auto">
         <h3 className="type-feature-heading">
           {title}

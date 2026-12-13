@@ -21,7 +21,7 @@ export function NewsDetailPage() {
           <div className="space-y-6 type-body">
             {article.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           </div>
-          {article.relatedService && <div className="mt-12 border-t border-brand-dark/25 pt-8"><Button label="EXPLORAR SOLUCIONES" href={article.relatedService} variant="dark" /></div>}
+          {article.relatedService && <div className="mt-12 border-t border-brand-dark/25 pt-8"><Button label="Explorar soluciones" href={article.relatedService} variant="dark" /></div>}
         </article>
       </SectionPanel>
       <ContactCtaSection {...site.contactCta} />

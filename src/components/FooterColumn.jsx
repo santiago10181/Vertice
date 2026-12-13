@@ -12,7 +12,7 @@ export function FooterColumn({ title, links = [] }) {
             {href ? (
               <SiteLink
                 href={href}
-                className="inline-block type-small font-medium text-brand-dark underline-offset-4 transition-colors hover:text-brand-olive hover:underline"
+                className="inline-block type-small font-medium text-brand-dark underline-offset-4 transition-colors hover:text-brand-blue hover:underline"
               >
                 {label}
               </SiteLink>

@@ -26,7 +26,7 @@ export const serviceApplications = {
     },
     challenge: {
       id: 'reto-del-servicio', eyebrow: 'SOFTWARE A MEDIDA',
-      heading: 'Construimos alrededor de tus procesos, no al revés.',
+      heading: 'Software adaptado a tus procesos.',
       description: 'Las herramientas desconectadas y los sistemas rígidos limitan la evolución de los equipos. Creamos soluciones ajustadas al contexto de tu empresa, con una experiencia clara y bases técnicas que permitan crecer.',
       points: ['Interfaces claras y experiencias adaptadas a tus usuarios', 'Arquitectura modular y código mantenible', 'Integraciones con APIs y sistemas empresariales', 'Pruebas, despliegue y mejora continua según el alcance'],
       image: photo('software-challenge', 'Profesional revisando una aplicación web en su portátil', '56% center'),
@@ -71,7 +71,7 @@ export const serviceApplications = {
       items: [
         { title: 'Diagnóstico y gestión de riesgos', description: 'Evaluación de necesidades y priorización de medidas de seguridad según el contexto de la organización.', image: photo('cyber-consulting', 'Profesionales analizando un panel de información de seguridad', '62% center', 337) },
         { title: 'Fortalecimiento de controles', description: 'Acompañamiento en buenas prácticas de acceso, protección de sistemas y seguridad de aplicaciones.', image: square('cybersecurity', 'Especialista inspeccionando servidores') },
-        { title: 'Preparación y respuesta defensiva', description: 'Apoyo en la definición de procedimientos, responsabilidades y acciones de recuperación ante incidentes.', image: photo('ai-difference', 'Infraestructura informática con indicadores de estado verdes', '80% center') },
+        { title: 'Preparación y respuesta defensiva', description: 'Apoyo en la definición de procedimientos, responsabilidades y acciones de recuperación ante incidentes.', image: photo('ai-difference', 'Infraestructura informática con indicadores de estado', '80% center') },
       ],
     },
   },

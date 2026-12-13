@@ -7,13 +7,12 @@ import { observeSectionReveal } from '../src/hooks/useSectionReveal.js';
 const renderPath = path => renderToStaticMarkup(<MemoryRouter initialEntries={[path]}><App /></MemoryRouter>);
 
 describe('Motion system', () => {
-  it('amplía el contenedor completo del Hero y conserva la entrada escalonada', () => {
+  it('presenta la portada sin esperar la descarga ni la reproducción del video', () => {
     const html = renderPath('/');
-    expect(html).toMatch(/<section[^>]*id="inicio"[^>]*class="[^"]*motion-hero-container/);
-    expect(html).toContain('data-hero-entrance="waiting"');
-    expect(html).not.toContain('motion-hero-media');
-    expect(html).toContain('motion-enter motion-step-2');
-    expect(html).toContain('motion-enter motion-step-4');
+    expect(html).toContain('id="inicio"');
+    expect(html).toContain('prism-stage');
+    expect(html).not.toContain('data-hero-entrance="waiting"');
+    expect(html).not.toContain('<video');
     expect(html).not.toContain('data-motion-revealed');
   });
   it('reutiliza la entrada de portada en las rutas editoriales', () => {

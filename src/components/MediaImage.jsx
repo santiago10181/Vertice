@@ -8,6 +8,7 @@ export function MediaImage({
   loading = 'lazy',
   position = 'center',
 }) {
+  const treatment = src?.startsWith('/images/services/') ? 'service-art' : '';
   return (
     <img
       src={src}
@@ -17,7 +18,7 @@ export function MediaImage({
       loading={loading === 'eager' ? 'eager' : 'lazy'}
       decoding="async"
       style={{ objectPosition: position }}
-      className={`block h-full w-full object-cover ${className}`}
+      className={`block h-full w-full object-cover ${treatment} ${className}`}
     />
   );
 }

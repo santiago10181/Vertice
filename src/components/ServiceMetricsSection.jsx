@@ -6,7 +6,7 @@ import { StatRow } from './StatRow.jsx';
 export function ServiceMetricsSection({ id, eyebrow, heading, description, statistics = [] }) {
   const headingId = `${id}-title`;
   return (
-    <SectionPanel id={id} labelledBy={headingId} tone="olive">
+    <SectionPanel id={id} labelledBy={headingId} tone="blue">
       <div className="grid items-start gap-10 md:grid-cols-2 md:gap-14">
         <div>
           <SectionHeading id={headingId} eyebrow={eyebrow} heading={heading} tone="dark" />
