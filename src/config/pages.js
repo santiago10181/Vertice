@@ -12,8 +12,8 @@ const entries = [
 
 export const publicPaths = entries.map(([path]) => path);
 const pages = new Map(entries.map(([path, title, description]) =>
-  [path, { title: 'Vértice | ' + title, description }]));
-const missing = { title: 'Vértice | Página no encontrada', description: 'Vuelve al inicio para explorar las soluciones de Vértice.' };
+  [path, { title: 'Vértice Intelligence | ' + title, description }]));
+const missing = { title: 'Vértice Intelligence | Página no encontrada', description: 'Vuelve al inicio para explorar las soluciones de Vértice.' };
 
 export function metadata(path) {
   if (path === '/servicios/automatizacion') return pages.get('/servicios/agentes-ia');

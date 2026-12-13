@@ -1,6 +1,6 @@
 /* Shared editorial pages and service catalog. */
 .page-cover {
-  background: radial-gradient(ellipse at 100% 10%, #c4e2ff, transparent 69%), linear-gradient(120deg,#fff,#e6f1ff);
+  background: radial-gradient(ellipse at 100% 10%, #c6e8e7, transparent 69%), linear-gradient(120deg,#fff,#edf4f5);
   border-bottom: 1px solid var(--rule);
 }
 .page-cover-inner { padding-block: clamp(54px,5.5vw,92px); }
@@ -10,7 +10,7 @@
   max-width: 20ch;
   color: inherit;
   font-size: clamp(2.35rem,4.8vw,5rem);
-  font-weight: 685;
+  font-weight: 540;
   line-height: 1.08;
   letter-spacing: -.055em;
   text-wrap: balance;
@@ -26,10 +26,6 @@
   overflow: hidden;
 }
 .cover-photo img { position: absolute; inset: 0; }
-.service-art { filter: saturate(.48); }
-.service-art:is([src*="cybersecurity"], [src*="ai-difference"], [src*="ai-agents"], [src*="software.webp"], [src*="automation"]) {
-  filter: grayscale(1) sepia(.65) hue-rotate(178deg) saturate(2.25);
-}
 .photo-banner {
   position: relative;
   isolation: isolate;
@@ -46,9 +42,9 @@
   background: linear-gradient(90deg, #05183bf7, #07275bc9 48%, #1754b438);
 }
 .photo-banner .lead { color: #eff5ff; max-width: 32em; }
-.photo-banner .eyebrow, .editorial-block.on-dark .eyebrow { color: #a4d9ff; }
+.photo-banner .eyebrow, .editorial-block.on-dark .eyebrow { color: var(--aqua); }
 .editorial-block { background: white; padding-block: clamp(54px,5.6vw,96px); }
-.editorial-block.on-dark { background: linear-gradient(112deg,#071d48,#0e419a); color: white; }
+.editorial-block.on-dark { background: linear-gradient(112deg,#071d48,#10435a); color: white; }
 .editorial-block:not(.on-dark) + .editorial-block:not(.on-dark) { border-top: 1px solid var(--rule); }
 .editorial-block .type-heading { letter-spacing: -.05em; }
 .editorial-block img { border-radius: inherit; }
@@ -56,15 +52,18 @@
 .editorial-block.on-dark .type-body { color: #e2ecff; }
 .editorial-block h3 { color: var(--ink); }
 .editorial-block article p.type-body, .editorial-block article .type-body p { line-height: 1.85; }
+.solutions { padding-block: clamp(42px,5.8vw,105px); }
+.catalog-heading { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 40px; }
+.catalog-heading .section-title { margin-bottom: 0; }
+.catalog-heading .text-link { border-bottom: 1px solid var(--royal); }
 .catalog {
   display: grid;
   grid-template-columns: 43% minmax(0,1fr);
   gap: clamp(42px,6vw,105px);
   align-items: center;
-  padding-block: clamp(46px,6vw,100px);
 }
-.catalog figure { border-radius: 26px; aspect-ratio: 1; overflow: clip; background: #d5e6fa; }
-.catalog li { border-bottom: 1px solid #bdd2ef; }
+.catalog figure { border-radius: 14px; aspect-ratio: 1; overflow: clip; background: #dbedea; }
+.catalog li { border-bottom: 1px solid var(--rule); }
 .catalog li button {
   width: 100%;
   display: grid;
@@ -74,11 +73,11 @@
   padding-block: 22px;
   text-align: left;
   font-size: clamp(1.17rem,1.84vw,1.8rem);
-  font-weight: 700;
+  font-weight: 590;
   line-height: 1.22;
   letter-spacing: -.035em;
 }
-.catalog li button:is(:hover,[aria-pressed=true]), .catalog li small { color: #1248d6; }
+.catalog li button:is(:hover,[aria-pressed=true]), .catalog li small { color: var(--royal); }
 .catalog li svg { max-width: 100%; transition: transform .25s; }
 .catalog li [aria-pressed=true] svg { transform: rotate(180deg); }
 .catalog li small { font-size: .85rem; font-weight: 730; }
@@ -103,7 +102,7 @@
   flex-direction: column;
   align-items: start;
   gap: 16px;
-  background: linear-gradient(135deg,#f7faff,#edf5ff);
+  background: linear-gradient(135deg,#f7faff,#ecf5f5);
   border-radius: 20px;
   padding: clamp(24px,2.3vw,42px);
   color: var(--muted);
@@ -119,8 +118,9 @@
 @media (max-width: 900px) {
   .page-cover-inner[data-photo=true], .catalog { grid-template-columns: minmax(0,1fr); }
   .cover-photo { aspect-ratio: 16/9; min-height: 0; width: 100%; min-width: 0; }
-  .catalog figure { aspect-ratio: 16/8; order: 1; }
-  .catalog { padding-block: 20px 50px; gap: 30px; }
+  .catalog figure { aspect-ratio: 16/8; }
+  .catalog-heading { margin-bottom: 26px; }
+  .catalog { padding-block: 0; gap: 30px; }
   .photo-banner::after { background: linear-gradient(95deg,#061834ec,#06275ba6); }
 }
 @media (max-width: 600px) {

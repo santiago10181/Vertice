@@ -1,4 +1,4 @@
-# Vértice
+# Vértice Intelligence S.A.S. BIC
 
 Sitio de Vértice en español, construido con React, React Router, Vite y Tailwind CSS. La portada se centra en las tareas que el equipo puede delegar, la revisión humana y el tiempo que podría recuperar. Las notas de versiones anteriores se conservan al final como historial.
 
@@ -18,8 +18,8 @@ El comando de producción es `pnpm build`. Primero compila el cliente. Después,
 
 ## Contenido y contacto
 
-- La propuesta de valor, el video y la navegación están en `src/config/site.js`. El video se carga al abrirlo. La pieza tridimensional de portada se sirve como WebP y las líneas se dibujan en SVG.
-- El catálogo está en `src/config/services.js`. La selección se conserva en la URL y se propone en el formulario de proyecto.
+- La propuesta de valor, el video y la navegación están en `src/config/site.js`. La [animación de marca](public/videos/README.md) se reproduce en la portada y conserva el logotipo entre ciclos. La cabecera usa la versión de alto contraste y el pie conserva el logo original sobre blanco.
+- El catálogo está en `src/config/services.js`. El servicio elegido se propone en el formulario del proyecto. En la página de servicios se conserva también en la URL.
 - Los tres recorridos de Workspace se editan en `src/config/demos.js`. Son simulaciones con datos ficticios. Funcionan sin servicios de IA ni acceso a un buzón o a un CRM.
 - La calculadora multiplica el número mensual de tareas por la diferencia de minutos y divide entre 60. Los valores iniciales son un ejemplo editable, sin promesas de ahorro. El visitante elige si incluye la estimación en el resumen.
 - El resumen se prepara en el navegador. Se puede copiar, editar o descargar en formato de texto. La página no registra prospectos ni envía el contenido por su cuenta.
@@ -34,15 +34,17 @@ Sin esa variable se ofrece «Planear mi proyecto». Al configurar el canal apare
 | --- | --- | --- |
 | La oferta aparecía en términos generales y el contacto terminaba en el pie. | Mostrar una tarea concreta, enlazar los cuatro servicios y ofrecer un siguiente paso que se pueda completar. | [Nielsen Norman Group, principios de diseño de inicio](https://www.nngroup.com/articles/homepage-design-principles/) |
 | En celular la portada ocupaba casi toda la vista. | Acortar el texto y adaptar la jerarquía y los controles al ancho disponible. | [Unbounce, análisis de páginas de destino](https://unbounce.com/conversion-benchmark-report/) |
-| La carga inicial incluía un MP4 de 3,66 MB. | Priorizar la pieza WebP y solicitar el video únicamente si se abre. | [web.dev, carga diferida de video](https://web.dev/articles/lazy-loading-video) |
+| La marca está integrada en una animación breve. | Usar el clip original en silencio y mostrar su fotograma final si se reduce el movimiento o falla la reproducción. | [Animación de marca](public/videos/README.md) |
 | El HTML inicial dependía de JavaScript para mostrar la propuesta. | Generar páginas con títulos y descripciones propios durante la compilación. | [Google Search Central, SEO con JavaScript](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) |
-| Hay menús, simulaciones, diálogos y movimiento. | Probar con teclado, Escape, reducción de movimiento, ampliación y pantallas pequeñas. | [W3C, WCAG 2.2](https://www.w3.org/TR/WCAG22/) |
+| Hay menús, simulaciones y movimiento. | Probar con teclado, Escape, reducción de movimiento, ampliación y pantallas pequeñas. | [W3C, WCAG 2.2](https://www.w3.org/TR/WCAG22/) |
 
 Para evaluar el rediseño con usuarios, pedirles que expliquen qué hace Vértice, revisen una solicitud, comparen dos tiempos y preparen un proyecto. Registrar en qué paso se detienen y qué términos les generan dudas. Con tráfico suficiente, comparar visitas que inician y completan la demo y, cuando se configure el canal comercial, contactos confirmados por visita. Separar móvil y escritorio. Un clic de salida por sí solo no confirma un contacto. No registrar el texto escrito por los visitantes. Esta versión no instala seguimiento de terceros.
 
 ---
 
-## Historial anterior a la portada azul
+## Historial de versiones anteriores
+
+El comportamiento vigente de la animación se documenta arriba. Estas notas describen implementaciones anteriores.
 
 # Vértice V17 — Zoom del contenedor Hero
 

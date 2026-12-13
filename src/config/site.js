@@ -6,21 +6,25 @@ const channel = contactChannel(import.meta.env.VITE_CONTACT_URL);
 const contact = { label: channel ? 'Hablemos' : 'Planear mi proyecto', href: '#contacto' };
 
 export const site = {
-  brand: { name: 'VÉRTICE', home: '/' },
+  brand: { name: 'VÉRTICE Intelligence S.A.S. BIC', home: '/' },
   navigation: [
     { label: 'Inicio', href: '/' },
-    { label: 'Servicios', href: '/servicios', submenu: 'services' },
     { label: 'Quiénes somos', href: '/quienes-somos' },
+    { label: 'Servicios', href: '/servicios', submenu: 'services' },
     { label: 'Noticias', href: '/noticias' },
   ],
   contact,
   hero: {
-    video: { mp4: '/videos/hero.mp4', duration: '10 s' },
-    artwork: '/images/vertice-prisma.webp',
-    eyebrow: 'Agentes de IA y software a medida',
-    headingLines: ['Transformamos', 'tiempo en valor.'],
-    description: 'Creamos agentes de IA que revisan documentos, conectan tus sistemas y preparan respuestas. Tu equipo conserva el control de cada decisión.',
-    action: { label: 'Probar la demo', href: '/#plataforma' },
+    video: {
+      mp4: '/videos/hero.mp4',
+      poster: '/images/hero-poster.jpg',
+      finalPoster: '/images/hero-final.webp',
+      replayEveryMs: 10_000,
+    },
+    eyebrow: 'Tecnología + inteligencia artificial',
+    headingLines: ['Inteligencia que', 'transforma', 'negocios.'],
+    description: 'Diseñamos agentes de IA y software a medida para conectar tus sistemas y automatizar el trabajo repetitivo.',
+    action: { label: 'Explorar soluciones', href: '/#servicios' },
   },
   services,
   intro: {
@@ -67,7 +71,6 @@ export const site = {
   },
   footer: {
     id: 'pie-de-pagina',
-    tagline: 'Transformamos tiempo en valor.',
     columns: [
       { title: 'Servicios', links: serviceLinks },
       { title: 'Explora', links: [
@@ -81,6 +84,6 @@ export const site = {
         contact,
       ] },
     ],
-    copyright: '© 2026 Vértice',
+    copyright: '© 2026 Vértice Intelligence S.A.S. BIC',
   },
 };

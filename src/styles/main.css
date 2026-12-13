@@ -11,14 +11,14 @@
 }
 
 @theme {
-  --color-brand-dark: #081C43;
-  --color-brand-blue: #1447B2;
-  --color-brand-ink: #10295B;
-  --color-brand-accent: #90D5FF;
-  --color-brand-accent-hover: #C2EAFF;
-  --color-brand-light: #F5F9FF;
-  --color-brand-paper: #F5F9FF;
-  --color-brand-muted: #485D7D;
+  --color-brand-dark: #0B132B;
+  --color-brand-blue: #106776;
+  --color-brand-ink: #1C2541;
+  --color-brand-accent: #5BC0BE;
+  --color-brand-accent-hover: #88E1DF;
+  --color-brand-light: #F4F7F8;
+  --color-brand-paper: #F4F7F8;
+  --color-brand-muted: #3A506B;
   /* Una familia, con alias para mantener compatibilidad con componentes existentes. */
   --font-sans: Manrope, system-ui, sans-serif;
   --font-display: var(--font-sans);
@@ -58,19 +58,19 @@
 @utility type-display {
   font-size: clamp(2.625rem, 5.5vw, 5rem);
   line-height: 1.07;
-  font-weight: 650;
+  font-weight: 560;
   letter-spacing: -0.045em;
 }
 @utility type-heading {
   font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1.15;
-  font-weight: 650;
+  font-weight: 560;
   letter-spacing: -0.035em;
 }
 @utility type-card-heading {
   font-size: clamp(1.375rem, 2.15vw, 1.875rem);
   line-height: 1.2;
-  font-weight: 650;
+  font-weight: 560;
   letter-spacing: -0.025em;
 }
 @utility type-feature-heading {
@@ -110,14 +110,14 @@
 @utility type-stat {
   font-size: clamp(4.25rem, 9.5vw, 8.4375rem);
   line-height: 1;
-  font-weight: 650;
+  font-weight: 560;
   letter-spacing: -.055em;
   font-variant-numeric: tabular-nums;
 }
 @utility type-stat-compact {
   font-size: clamp(2.25rem, 5.2vw, 4.75rem);
   line-height: 1;
-  font-weight: 650;
+  font-weight: 560;
   letter-spacing: -.04em;
   font-variant-numeric: tabular-nums;
 }

@@ -6,7 +6,14 @@ import { Navbar } from './Navbar.jsx';
 
 export function Header({ brand, navigation, contact }) {
   const [open, setOpen] = useState(false);
-  const { key } = useLocation();
+  const { key, pathname } = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const sync = () => setScrolled(window.scrollY > 50);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    return () => window.removeEventListener('scroll', sync);
+  }, []);
   const headerRef = useRef(null);
   const toggle = useRef(null);
   useEffect(() => setOpen(false), [key]);
@@ -32,6 +39,8 @@ export function Header({ brand, navigation, contact }) {
     <header
       ref={headerRef}
       className="site-header"
+      data-home={pathname === '/'}
+      data-scrolled={scrolled}
       data-open={open}
       onKeyDown={event => {
         if (open && event.key === 'Escape') {
@@ -41,7 +50,7 @@ export function Header({ brand, navigation, contact }) {
       }}
     >
       <div className="wrap navigation-shell">
-        <Brand {...brand} />
+        <Brand {...brand} dark />
         <button
           ref={toggle}
           type="button"

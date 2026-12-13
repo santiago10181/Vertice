@@ -4,7 +4,7 @@ import { Button } from './Button.jsx';
 import { SiteLink } from './SiteLink.jsx';
 import { MediaImage } from './MediaImage.jsx';
 
-export function ServicesSection({ id = 'servicios', heading, items = [], action, initialServiceId, onSelect }) {
+export function ServicesSection({ id = 'servicios', heading, items = [], action, initialServiceId, onSelect, featured = false }) {
   const [local, setLocal] = useState(initialServiceId);
   const activeId = onSelect ? initialServiceId : local;
   const active = items.find(item => item.id === activeId) ?? items[0];
@@ -25,13 +25,21 @@ export function ServicesSection({ id = 'servicios', heading, items = [], action,
   }
 
   return (
-    <section id={id} aria-labelledby={id + '-title'} className="catalog wrap">
-      <h2 id={id + '-title'} className="sr-only">{heading}</h2>
+    <section id={id} aria-labelledby={id + '-title'} className="wrap solutions">
+      {featured ? (
+        <div className="catalog-heading">
+          <div>
+            <p className="eyebrow">Lo que hacemos</p>
+            <h2 id={id + '-title'} className="section-title">Nuestras soluciones.</h2>
+          </div>
+          <SiteLink className="text-link" href="/servicios">Ver todos los servicios <ArrowUpRight size={18} aria-hidden="true" /></SiteLink>
+        </div>
+      ) : <h2 id={id + '-title'} className="sr-only">{heading}</h2>}
       {active && (
-        <>
+        <div className="catalog">
           <figure>
             <MediaImage key={active.id} src={active.image} alt={active.imageAlt} width={508} height={508}
-              loading="eager" position={active.imagePosition ?? 'center'} className="animate-service-reveal" />
+              loading={featured ? 'lazy' : 'eager'} position={active.imagePosition ?? 'center'} className="animate-service-reveal" />
           </figure>
           <div>
             <ol>
@@ -48,19 +56,19 @@ export function ServicesSection({ id = 'servicios', heading, items = [], action,
                       onClick={() => choose(service)}
                       onKeyDown={event => handleKeyDown(event, index)}
                     >
-                      <small>{service.number}</small><span>{service.title}</span><ChevronDown aria-hidden="true" />
+                      <small>{service.number}</small><span>{featured ? (service.shortTitle ?? service.menuTitle) : service.title}</span><ChevronDown aria-hidden="true" />
                     </button>
                     <div id={'info-' + service.id} hidden={!selected}>
-                      <p>{service.description}</p>
+                      <p>{featured && service.example ? service.example : service.description}</p>
                       <SiteLink href={service.href} className="text-link">Explorar {service.menuTitle}<ArrowUpRight size={17} aria-hidden="true" /></SiteLink>
                     </div>
                   </li>
                 );
               })}
             </ol>
-            {action && <Button {...action} className="mt-7" />}
+            {action && !featured && <Button {...action} className="mt-7" />}
           </div>
-        </>
+        </div>
       )}
     </section>
   );

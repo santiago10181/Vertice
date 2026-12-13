@@ -44,24 +44,36 @@ describe('Landing Vértice: JSX, DRY y arquitectura', () => {
     expect(out).toContain('aria-controls="navegacion-principal"');
     expect(out).toContain('aria-label="Abrir navegación"');
   });
-  it('el hero conserva un video configurable y su título', () => {
-    const out = html(<Hero hero={site.hero} />);
-    expect(out).toContain('Transformamos');
-    expect(out).toContain('tiempo en valor.');
-    expect(out).toContain('Probar la demo');
-    expect(out).toContain('href="/#plataforma"');
-    expect(site.hero.video.mp4).toBe('/videos/hero.mp4');
-    expect(existsSync('public/videos/hero.mp4')).toBe(true);
-    expect(existsSync('public' + site.hero.artwork)).toBe(true);
+  it('usa el archivo de marca de cada fondo, sin sustituirlo por texto', () => {
+    const light = html(<Brand {...site.brand} />);
+    const dark = html(<Brand {...site.brand} dark />);
+    expect(light).toContain('vertice-intelligence.webp');
+    expect(dark).toContain('vertice-logo-dark.png');
+    for (const markup of [light, dark]) {
+      expect(markup).toContain('alt="VÉRTICE Intelligence S.A.S. BIC"');
+      expect(markup.match(/<img\b/g)).toHaveLength(1);
+    }
   });
-  it('presenta la V al cargar y reserva el video para una petición explícita', () => {
+  it('recupera el titular y el acceso a las soluciones', () => {
     const out = html(<Hero hero={site.hero} />);
-    expect(out).toContain('aria-haspopup="dialog"');
-    expect(out).toContain('Ver video');
-    expect(out).toContain('vertice-prisma.webp');
-    expect(out.toLowerCase()).toContain('fetchpriority="high"');
-    expect(out).not.toContain('hero.mp4');
-    expect(out).not.toContain('<video');
+    for (const line of ['Inteligencia que', 'transforma', 'negocios.']) expect(out).toContain(line);
+    expect(out).toContain('Explorar soluciones');
+    expect(out).toContain('href="/#servicios"');
+    expect(site.hero.video.mp4).toBe('/videos/hero.mp4');
+    expect(site.hero.video.replayEveryMs).toBe(10_000);
+    for (const key of ['mp4','poster','finalPoster']) {
+      expect(existsSync('public' + site.hero.video[key])).toBe(true);
+    }
+  });
+  it('revela la marca de forma automática y en silencio, en el propio hero', () => {
+    const out = html(<Hero hero={site.hero} />).toLowerCase();
+    expect(out.match(/<video\b/g)).toHaveLength(1);
+    const video = out.match(/<video[^>]*>/)[0];
+    for (const attr of ['autoplay', 'muted', 'playsinline']) expect(video).toContain(attr);
+    expect(video).not.toMatch(/controls|loop/);
+    expect(out).toContain('src="/videos/hero.mp4"');
+    expect(out).toContain('prefers-reduced-motion: no-preference');
+    expect(out).not.toMatch(/<dialog|ver video|vertice-prisma/);
   });
   it('la nueva sección muestra los cuatro títulos, con el primero seleccionado', () => {
     const out = html(<ServicesSection {...site.services} />);

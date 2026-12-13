@@ -10,9 +10,11 @@ describe('Motion system', () => {
   it('presenta la portada sin esperar la descarga ni la reproducción del video', () => {
     const html = renderPath('/');
     expect(html).toContain('id="inicio"');
-    expect(html).toContain('prism-stage');
+    expect(html).toContain('brand-scene');
     expect(html).not.toContain('data-hero-entrance="waiting"');
-    expect(html).not.toContain('<video');
+    expect(html).toContain('<video');
+    expect(html).toContain('poster="/images/hero-poster.jpg"');
+    expect(html).toContain('href="/#servicios"');
     expect(html).not.toContain('data-motion-revealed');
   });
   it('reutiliza la entrada de portada en las rutas editoriales', () => {
