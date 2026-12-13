@@ -32,8 +32,8 @@ export const servicePages = {
     },
     spotlight: {
       id: 'diferencial', heading: 'La inteligencia es más útil cuando está conectada.',
-      image: image('ai-difference', 'Infraestructura informática con luces de estado verdes', '78% center'),
-      action: { label: 'HABLEMOS DE TU AGENTE', href: '/#contacto', variant: 'light' },
+      image: image('ai-difference', 'Infraestructura informática con luces de estado', '78% center'),
+      action: { label: 'Planear un agente', href: '#contacto', variant: 'light' },
     },
   },
   edtech: {
@@ -62,7 +62,7 @@ export const servicePages = {
     spotlight: {
       id: 'diferencial', heading: 'El futuro del aprendizaje se construye hoy.',
       image: image('edtech-difference', 'Portátil y tableta con una interfaz conceptual de aprendizaje digital', '79% center'),
-      action: { label: 'HABLEMOS DE INNOVACIÓN EDUCATIVA', href: '/#contacto', variant: 'light' },
+      action: { label: 'Planear un proyecto educativo', href: '#contacto', variant: 'light' },
     },
   },
 };

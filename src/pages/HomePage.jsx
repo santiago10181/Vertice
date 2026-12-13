@@ -1,21 +1,23 @@
+import { useState } from 'react';
 import { site } from '../config/site.js';
+import { defaults } from '../config/project.js';
 import { Hero } from '../components/Hero.jsx';
-import { ServicesSection } from '../components/ServicesSection.jsx';
+import { ServiceLinks } from '../components/ServiceLinks.jsx';
 import { IntroSection } from '../components/IntroSection.jsx';
 import { ProblemSection } from '../components/ProblemSection.jsx';
 import { PlatformSection } from '../components/PlatformSection.jsx';
 import { ContactCtaSection } from '../components/ContactCtaSection.jsx';
 
-/** La landing original, sin duplicar Header ni Footer. */
 export function HomePage() {
+  const [inputs, setInputs] = useState(defaults);
   return (
     <>
       <Hero hero={site.hero} />
-      <ServicesSection {...site.services} />
-      <IntroSection {...site.intro} />
-      <ProblemSection {...site.problem} />
+      <ServiceLinks {...site.services} />
       <PlatformSection {...site.platform} />
-      <ContactCtaSection {...site.contactCta} />
+      <ProblemSection {...site.problem} inputs={inputs} onChange={setInputs} />
+      <IntroSection {...site.intro} />
+      <ContactCtaSection {...site.contactCta} calculation={inputs} />
     </>
   );
 }

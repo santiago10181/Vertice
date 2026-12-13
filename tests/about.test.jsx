@@ -27,7 +27,8 @@ describe('Quiénes somos', () => {
       expect(out).toContain(member.name);
       expect(out).toContain(member.role);
     }
-    expect(out.match(/FOTOGRAFÍA PENDIENTE/g)).toHaveLength(3);
+    expect(out).not.toContain('FOTOGRAFÍA PENDIENTE');
+    for (const initials of ['FM','SM','VF']) expect(out).toContain('>' + initials + '</');
     expect(out).toContain('aria-controls="equipo-lista"');
   });
   it('usa fotografía real en lugar de iniciales cuando se configura', () => {

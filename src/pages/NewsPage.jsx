@@ -20,7 +20,7 @@ export function NewsPage() {
   return (
     <>
       <PageHeading {...newsHeading} variant="plain">
-        <div className="mt-[clamp(40px,8vw,108px)]">
+        <div className="mt-8">
           <CategoryFilters categories={newsCategories} value={category} onChange={selectCategory} controls="publicaciones" />
         </div>
       </PageHeading>

@@ -2,16 +2,25 @@
 @import "tailwindcss";
 
 /* Tokens compartidos por TODA la landing. */
+@font-face {
+  font-family: Manrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
 @theme {
-  --color-brand-dark: #000000;
-  --color-brand-olive: #253900;
-  --color-brand-accent: #C6F36B;
-  --color-brand-accent-hover: #D9FA95;
-  --color-brand-light: #F5F7F0;
-  --color-brand-paper: #F5F7F0;
-  --color-brand-muted: #526044;
+  --color-brand-dark: #081C43;
+  --color-brand-blue: #1447B2;
+  --color-brand-ink: #10295B;
+  --color-brand-accent: #90D5FF;
+  --color-brand-accent-hover: #C2EAFF;
+  --color-brand-light: #F5F9FF;
+  --color-brand-paper: #F5F9FF;
+  --color-brand-muted: #485D7D;
   /* Una familia, con alias para mantener compatibilidad con componentes existentes. */
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: Manrope, system-ui, sans-serif;
   --font-display: var(--font-sans);
   --font-code: var(--font-sans);
   --ease-emphasis: cubic-bezier(.2, .8, .2, 1);
@@ -19,8 +28,12 @@
 
 @layer base {
   html { scroll-behavior: smooth; }
+  body { color: var(--color-brand-dark); }
+  button:not(:disabled), summary { cursor: pointer; }
+  :where(section, nav, footer, main)[id] { scroll-margin-top: var(--header); }
+  main:focus { outline: 0; box-shadow: none; }
   body { background: var(--color-brand-paper); font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; }
-  :focus-visible { outline: 3px solid var(--color-brand-olive); outline-offset: 4px; box-shadow: 0 0 0 2px white; }
+  :focus-visible { outline: 3px solid var(--color-brand-blue); outline-offset: 4px; box-shadow: 0 0 0 2px white; }
   .on-dark :focus-visible { outline-color: var(--color-brand-accent); }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -45,19 +58,19 @@
 @utility type-display {
   font-size: clamp(2.625rem, 5.5vw, 5rem);
   line-height: 1.07;
-  font-weight: 400;
+  font-weight: 650;
   letter-spacing: -0.045em;
 }
 @utility type-heading {
   font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1.15;
-  font-weight: 400;
+  font-weight: 650;
   letter-spacing: -0.035em;
 }
 @utility type-card-heading {
   font-size: clamp(1.375rem, 2.15vw, 1.875rem);
   line-height: 1.2;
-  font-weight: 400;
+  font-weight: 650;
   letter-spacing: -0.025em;
 }
 @utility type-feature-heading {
@@ -97,14 +110,14 @@
 @utility type-stat {
   font-size: clamp(4.25rem, 9.5vw, 8.4375rem);
   line-height: 1;
-  font-weight: 400;
+  font-weight: 650;
   letter-spacing: -.055em;
   font-variant-numeric: tabular-nums;
 }
 @utility type-stat-compact {
   font-size: clamp(2.25rem, 5.2vw, 4.75rem);
   line-height: 1;
-  font-weight: 400;
+  font-weight: 650;
   letter-spacing: -.04em;
   font-variant-numeric: tabular-nums;
 }
@@ -113,25 +126,4 @@
   line-height: 1;
   letter-spacing: -.035em;
   font-variant-numeric: tabular-nums;
-}
-
-/* El nav abarca las columnas central y derecha, sin perder su landmark.
-   Subgrid comparte las columnas del header y evita el centrado aproximado con flex. */
-@media (min-width: 1101px) {
-  .site-header {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    column-gap: clamp(16px, 2vw, 28px);
-  }
-  .site-header > a { grid-column: 1; grid-row: 1; justify-self: start; }
-  .site-navigation {
-    display: grid;
-    grid-column: 2 / 4;
-    grid-row: 1;
-    grid-template-columns: subgrid;
-    align-items: center;
-    column-gap: inherit;
-  }
-  .site-navigation-links { grid-column: 1; justify-self: center; }
-  .site-navigation-contact { grid-column: 2; justify-self: end; }
 }

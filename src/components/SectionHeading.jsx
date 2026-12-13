@@ -1,8 +1,7 @@
-/** Tipografía editorial común para los títulos de sección. */
-export function SectionHeading({ id, eyebrow, heading, className = '', tone = 'light' }) {
+export function SectionHeading({ id, eyebrow, heading, className = '' }) {
   return (
     <div className={className}>
-      {eyebrow && <p className={`mb-6 type-label ${tone === 'dark' ? 'text-brand-accent' : 'text-brand-olive'}`}>{eyebrow}</p>}
+      {eyebrow && <p className="eyebrow mb-5">{eyebrow}</p>}
       <h2 id={id} className="type-heading text-balance">{heading}</h2>
     </div>
   );

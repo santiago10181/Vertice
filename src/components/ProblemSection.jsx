@@ -1,43 +1,50 @@
-import { StatRow } from './StatRow.jsx';
+import { useState } from 'react';
+import { ArrowDownRight, RotateCcw } from 'lucide-react';
+import { defaults, estimate, formatNumber } from '../config/project.js';
+import { SiteLink } from './SiteLink.jsx';
 
-export function ProblemSection({
-  id = 'por-que',
-  eyebrow,
-  heading,
-  description,
-  statistics = [],
-}) {
-  const headingId = `${id}-title`;
+const fields = [
+  { name: 'count', label: 'Tareas al mes', unit: 'tareas', max: 3000, step: 10 },
+  { name: 'before', label: 'Tiempo actual por tarea', unit: 'min', max: 60, step: 1 },
+  { name: 'after', label: 'Con agente y revisión', unit: 'min', max: 60, step: 1 },
+];
 
+export function ProblemSection({ id, eyebrow, heading, description, inputs, onChange }) {
+  const [local, setLocal] = useState(defaults);
+  const values = inputs ?? local;
+  const update = onChange ?? setLocal;
+  const hours = estimate(values);
   return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      className="on-dark mx-[clamp(12px,1.75vw,28px)] mb-[clamp(12px,1.75vw,28px)] overflow-hidden rounded-xl bg-brand-olive px-[clamp(24px,4.45vw,62px)] pt-[60px] pb-[10px] text-white scroll-mt-28 max-[900px]:pt-[100px] max-[700px]:mx-3 max-[700px]:mb-3 max-[700px]:px-6 max-[700px]:pt-12"
-    >
-      <div className="grid min-[900px]:grid-cols-2 gap-x-[clamp(38px,6vw,85px)] gap-y-8 pb-[50px] max-[700px]:pb-11">
+    <section id={id} aria-labelledby={id + '-title'} className="on-dark calculator">
+      <div className="wrap section-pad calculator-layout">
         <div>
-          <p className="mb-[24px] type-label uppercase text-brand-accent">
-            {eyebrow}
-          </p>
-          <h2
-            id={headingId}
-            className="max-w-[570px] type-heading text-balance"
-          >
-            {heading}
-          </h2>
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 id={id + '-title'} className="section-title">{heading}</h2>
+          <p className="lead">{description}</p>
+          <SiteLink href="#contacto" className="text-link">Planear mi proyecto <ArrowDownRight aria-hidden="true" size={19} /></SiteLink>
         </div>
-
-        <p className="max-w-[590px] pt-[3px] type-body max-[900px]:pt-0">
-          {description}
-        </p>
+        <div className="calculation">
+          <div className="slider-group">
+            {fields.map(({ name, label, max, unit, step }) => (
+              <div key={name}>
+                <label htmlFor={name}>{label}<span aria-hidden="true">{formatNumber(values[name])}{unit === 'min' && ' min'}</span></label>
+                <input type="range" id={name} min={step} max={max} step={step} value={values[name]}
+                  aria-valuetext={formatNumber(values[name]) + ' ' + unit}
+                  style={{ '--level': ((values[name] - step) * 100 / (max - step)) + '%' }}
+                  onChange={event => update({ ...values, [name]: event.target.valueAsNumber })} />
+              </div>
+            ))}
+          </div>
+          <div className="calculation-bottom">
+            <output htmlFor="count before after">
+              <b>{formatNumber(Math.abs(hours))} h</b>
+              <span>{hours < 0 ? 'adicionales al mes' : 'recuperables al mes'}</span>
+            </output>
+            <button type="button" onClick={() => update(defaults)}><RotateCcw size={15} aria-hidden="true" /> Restablecer</button>
+          </div>
+          <p>Estimación según tus valores. Multiplicamos las tareas por la diferencia de minutos y dividimos entre 60.</p>
+        </div>
       </div>
-
-      <dl aria-label="Datos que ilustran el problema" className="m-0">
-        {statistics.map((stat, index) => (
-          <StatRow key={`${index}-${stat.value}`} {...stat} />
-        ))}
-      </dl>
     </section>
   );
 }

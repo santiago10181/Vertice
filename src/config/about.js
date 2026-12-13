@@ -1,13 +1,13 @@
 /** Contenido de /quienes-somos. Cambia aquí textos, fotos y miembros. */
 export const about = {
   eyebrow: 'QUIÉNES SOMOS',
-  title: 'Construimos el futuro digital de las empresas.',
+  title: 'Un equipo para conectar tecnología, seguridad y educación.',
   description: 'En Vértice unimos ciberseguridad, desarrollo tecnológico y educación para diseñar soluciones digitales útiles, seguras y preparadas para evolucionar.',
   nextSectionId: 'nuestro-enfoque',
   approach: {
     id: 'nuestro-enfoque',
     eyebrow: 'LO QUE HACEMOS',
-    heading: 'Una nueva forma de construir tecnología.',
+    heading: 'Del proceso al producto.',
     description: 'Desarrollamos agentes de inteligencia artificial, software a medida, tecnología educativa y soluciones de ciberseguridad y ciberdefensa. Integramos la seguridad y la innovación desde el diseño, para que cada proyecto responda a los retos concretos de las personas y las organizaciones.',
     images: [
       { src: '/images/services/software.webp', alt: 'Imagen conceptual de un profesional desarrollando software frente a dos monitores', width: 508, height: 508, position: '50% 48%', caption: 'Innovación y desarrollo tecnológico' },
@@ -31,6 +31,6 @@ export const about = {
     description: 'Creemos en una tecnología que une conocimiento, creatividad y seguridad. Nuestro propósito es acompañar a las organizaciones en su evolución digital, construyendo soluciones que generen valor y promuevan un uso responsable de la innovación.',
     image: { src: '/images/vertice-team.webp', alt: 'Imagen conceptual de profesionales colaborando alrededor de un portátil', width: 508, height: 508, position: '50% 50%' },
     imageCaption: 'Imagen conceptual de colaboración tecnológica.',
-    action: { label: 'CONOCE NUESTRAS SOLUCIONES', href: '/servicios', variant: 'dark' },
+    action: { label: 'Explorar servicios', href: '/servicios', variant: 'dark' },
   },
 };

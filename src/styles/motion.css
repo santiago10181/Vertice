@@ -3,18 +3,8 @@
   --motion-ease: cubic-bezier(.22, 1, .36, 1);
   --motion-enter: 650ms;
   --motion-media: 1400ms;
-  --motion-hero-container: 2400ms;
-  --motion-hero-delay: 0ms;
-  --motion-hero-ease: cubic-bezier(.42, 0, .58, 1);
-  --motion-hero-start-scale: .93;
   --motion-reveal: 620ms;
   --motion-distance: 14px;
-}
-
-/* Inicio: el panel completo crece hasta su tamaño natural, sin alterar el layout. */
-@keyframes motion-hero-expand {
-  from { transform: scale(var(--motion-hero-start-scale)); }
-  to { transform: scale(1); }
 }
 
 @keyframes motion-media-zoom {
@@ -31,14 +21,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .motion-hero-container[data-hero-entrance="waiting"] {
-    transform: scale(var(--motion-hero-start-scale));
-    transform-origin: center center;
-  }
-  .motion-hero-container[data-hero-entrance="ready"] {
-    animation: motion-hero-expand var(--motion-hero-container) var(--motion-hero-ease) var(--motion-hero-delay) backwards;
-    transform-origin: center center;
-  }
   /* Las portadas fotográficas de servicios conservan su zoom interno. */
   .motion-hero-media {
     animation: motion-media-zoom var(--motion-media) var(--motion-ease) both;
@@ -46,10 +28,6 @@
   }
   .motion-enter {
     animation: motion-enter var(--motion-enter) var(--motion-ease) var(--motion-delay, 0ms) backwards;
-  }
-  .motion-hero-container[data-hero-entrance="waiting"] .motion-enter,
-  .motion-hero-container[data-hero-entrance="static"] .motion-enter {
-    animation: none;
   }
   .motion-step-1 { --motion-delay: 70ms; }
   .motion-step-2 { --motion-delay: 140ms; }
@@ -62,7 +40,6 @@
     animation: motion-section-reveal var(--motion-reveal) var(--motion-ease);
   }
   /* Nunca retrasar la lectura o la interacción al navegar por teclado/anclas. */
-  .motion-hero-container[data-hero-entrance]:focus-within,
   .motion-enter:focus-within,
   [data-motion-revealed]:focus-within,
   [data-motion-revealed]:target {
@@ -72,7 +49,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .motion-hero-container, .motion-hero-media, .motion-enter, [data-motion-revealed] {
+  .motion-hero-media, .motion-enter, [data-motion-revealed] {
     animation: none !important;
     transform: none;
     opacity: 1;

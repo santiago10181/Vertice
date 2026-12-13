@@ -12,7 +12,7 @@ const catalog = [
     capabilities: ['Asistentes y agentes web', 'Automatización de flujos de trabajo', 'Integraciones con APIs y sistemas empresariales'],
   },
   {
-    id: 'software', number: '02', title: 'Desarrollo de software', menuTitle: 'Desarrollo de software',
+    id: 'software', number: '02', title: 'Desarrollo de software', shortTitle: 'Software a medida', menuTitle: 'Desarrollo de software',
     summary: 'Aplicaciones web y plataformas digitales a medida.',
     description: 'Creamos plataformas, aplicaciones web y herramientas a medida con interfaces claras, arquitectura escalable y foco en los procesos reales de tu negocio.',
     detail: 'Aplicaciones web · Plataformas · APIs',
@@ -30,7 +30,7 @@ const catalog = [
     capabilities: ['Plataformas de aprendizaje', 'Herramientas digitales para formación', 'Innovación educativa y uso seguro de tecnología'],
   },
   {
-    id: 'ciberseguridad', number: '04', title: 'Ciberseguridad y ciberdefensa', menuTitle: 'Ciberseguridad y ciberdefensa',
+    id: 'ciberseguridad', number: '04', title: 'Ciberseguridad y ciberdefensa', shortTitle: 'Ciberseguridad', menuTitle: 'Ciberseguridad y ciberdefensa',
     summary: 'Protección, prevención y resiliencia digital.',
     description: 'Te ayudamos a identificar riesgos, fortalecer medidas de protección y planificar la preparación y respuesta defensiva ante amenazas para tus sistemas, aplicaciones e información.',
     detail: 'Diagnóstico · Prevención · Protección · Resiliencia',
@@ -45,7 +45,7 @@ export function findService(id) {
   return serviceItems.find(item => item.id === (id === 'automatizacion' ? 'agentes-ia' : id));
 }
 export const services = {
-  id: 'servicios', eyebrow: 'LO QUE HACEMOS', heading: 'Soluciones diseñadas para el siguiente nivel.', caption: 'Explora nuestras capacidades',
+  id: 'servicios', eyebrow: 'LO QUE HACEMOS', heading: 'Elige una solución.', caption: 'Selecciona un servicio para ver los detalles',
   items: serviceItems,
-  action: { label: 'CONVERSEMOS SOBRE TU PROYECTO', href: '/#contacto', variant: 'dark' },
+  action: { label: 'Planear mi proyecto', href: '#contacto', variant: 'dark' },
 };

@@ -20,7 +20,7 @@ export function ServiceDetailPage() {
       <PageHeading eyebrow="SERVICIOS" title={service.title} description={service.description} action={{ label: 'VER TODOS LOS SERVICIOS', href: '/servicios' }} />
       <EditorialSplitSection id="capacidades" eyebrow="NUESTRAS SOLUCIONES" heading={service.heading}
         description={service.capabilities.join(' · ')} image={{ src: service.image, alt: service.imageAlt, width: 508, height: 508 }}
-        action={{ label: 'HABLEMOS DE TU PROYECTO', href: '/#contacto', variant: 'dark' }} />
+        action={{ label: 'HABLEMOS DE TU PROYECTO', href: '#contacto', variant: 'dark' }} />
       <ContactCtaSection {...site.contactCta} />
     </>
   );

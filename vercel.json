@@ -1,4 +1,9 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/recursos", "destination": "/noticias", "permanent": true },
+    { "source": "/servicios/automatizacion", "destination": "/servicios/agentes-ia", "permanent": true }
+  ]
 }
