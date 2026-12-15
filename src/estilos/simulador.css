@@ -1,0 +1,326 @@
+/* Panel de Workspace, tareas de ejemplo y progreso de la simulación. */
+.demostracion {
+  background: #f0f5f6;
+}
+.columnas-demostracion > div:first-child .introduccion {
+  max-width: 26em;
+}
+.opciones-simulacion {
+  display: grid;
+  gap: 5px;
+  margin-top: 28px;
+  max-width: 445px;
+}
+.opciones-simulacion button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 9px;
+  font-size: 1.02rem;
+  font-weight: 670;
+  color: var(--texto-secundario);
+  text-align: left;
+  padding: 16px 19px;
+  border: 1px solid transparent;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+  letter-spacing: -0.023em;
+}
+.opciones-simulacion svg:last-child {
+  margin-left: auto;
+}
+.opciones-simulacion button:hover {
+  background-color: #f5f9ff;
+}
+.opciones-simulacion button[aria-pressed='true'] {
+  color: #09585f;
+  border-color: #bad9da;
+  background: #e0f1f1;
+}
+.simulador {
+  position: relative;
+  padding: clamp(28px, 3.3vw, 60px) clamp(24px, 3vw, 56px);
+  border-radius: 14px;
+  isolation: isolate;
+  background: linear-gradient(125deg, #dfeef0, #86bdbc);
+}
+.simulador::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(#fff8 0.8px, transparent 1px) center/12px 12px;
+}
+
+/* Ventana de la tarea elegida. */
+.ventana-simulador {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  background: white;
+  border-radius: 12px;
+  box-shadow:
+    0 18px 45px #15367826,
+    0 2px 6px #00398f0c;
+  border: 1px solid #ffffffa8;
+}
+.cabecera-simulador,
+.cabecera-simulador span,
+.acciones-simulador,
+.etapas-simulacion,
+.etapas-simulacion li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px;
+}
+.cabecera-simulador {
+  padding: 17px 5%;
+  border-bottom: 1px solid var(--borde);
+  font-size: 0.96rem;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+}
+.cabecera-simulador img {
+  width: 29px;
+  height: auto;
+  border-radius: 6px;
+}
+.cabecera-simulador small {
+  background: #e8f4f2;
+  color: #126269;
+  font-size: 0.705rem;
+  font-weight: 720;
+  letter-spacing: 0;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+/* La etapa actual usa aria-current y las ya aprobadas usan data-passed. */
+.etapas-simulacion {
+  margin: 23px 5.4% 0;
+  position: relative;
+  isolation: isolate;
+}
+.etapas-simulacion::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  z-index: -1;
+  height: 1px;
+  background: #d7e5ff;
+}
+.etapas-simulacion li {
+  background: white;
+  color: #40546b;
+  padding-inline: 9px;
+  font-size: 0.785rem;
+  font-weight: 650;
+  gap: 7px;
+}
+.etapas-simulacion li:first-child {
+  padding-left: 0;
+}
+.etapas-simulacion li:last-child {
+  padding-right: 0;
+}
+.etapas-simulacion li[aria-current],
+.etapas-simulacion li[data-passed='true'] {
+  color: var(--azul-petroleo);
+}
+.etapas-simulacion li span {
+  display: grid;
+  place-content: center;
+  width: 22px;
+  height: 22px;
+  font-size: 0.71rem;
+  border: 1px solid #c7d7f2;
+  border-radius: 50%;
+}
+.etapas-simulacion [aria-current] span {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: white;
+}
+.etapas-simulacion [data-passed='true'] span {
+  border-color: #acceff;
+  background: var(--fondo-suave);
+}
+
+/* La altura mínima reduce los saltos de la página al cambiar de etapa. */
+.contenido-simulador {
+  padding: 26px 5.4%;
+  font-size: 0.898rem;
+  font-weight: 500;
+  line-height: 1.56;
+  color: #415778;
+  flex-grow: 1;
+  min-height: 238px;
+}
+.contenido-simulador h3 {
+  font-size: 1.1rem;
+  font-weight: 770;
+  color: var(--tinta);
+  letter-spacing: -0.027em;
+}
+.contenido-simulador b {
+  display: block;
+  color: var(--tinta);
+  font-size: 0.88rem;
+  font-weight: 760;
+  margin-bottom: 2px;
+}
+.mensaje-entrada,
+.resultado-agente {
+  margin-top: 12px;
+}
+.detalle-agente,
+.simulacion-completa {
+  margin-top: 20px;
+  display: flex;
+  gap: 12px;
+  background-color: var(--fondo-suave);
+  border-radius: 9px;
+  padding: 15px 16px;
+}
+.detalle-agente svg,
+.simulacion-completa svg {
+  color: var(--azul);
+  width: 19px;
+  height: 19px;
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Acciones de avance y regreso. */
+.acciones-simulador {
+  border-top: 1px solid var(--borde);
+  padding: 13px 5%;
+  flex-wrap: wrap;
+}
+.acciones-simulador .enlace-principal {
+  min-height: 43px;
+  padding: 9px 17px;
+  font-size: 0.87rem;
+  gap: 9px;
+}
+.acciones-simulador span {
+  font-size: 0.79rem;
+  color: var(--texto-secundario);
+  font-weight: 520;
+}
+.acciones-simulador .enlace-texto {
+  font-size: 0.9rem;
+}
+@media (max-width: 1120px) {
+  .simulador {
+    padding-inline: 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .opciones-simulacion {
+    display: flex;
+    gap: 8px;
+    max-width: none;
+    flex-wrap: wrap;
+  }
+  .opciones-simulacion button {
+    background: white;
+    border: 1px solid var(--borde);
+    flex: 1;
+    font-size: 0.87rem;
+    line-height: 1.35;
+    gap: 9px;
+    padding: 12px 14px;
+  }
+  .opciones-simulacion button svg {
+    flex: none;
+  }
+  .opciones-simulacion button svg:last-child {
+    display: none;
+  }
+}
+
+@media (max-width: 590px) {
+  .opciones-simulacion {
+    flex-wrap: nowrap;
+    margin-top: 22px;
+  }
+  .opciones-simulacion button {
+    flex: 1 1 0;
+    font-size: 0.77rem;
+    padding: 12px 4px;
+    text-align: center;
+    flex-direction: column;
+  }
+  .simulador {
+    padding: 7px;
+    border-radius: 20px;
+  }
+  .ventana-simulador {
+    border-radius: 15px;
+  }
+  .contenido-simulador {
+    padding: 20px 5%;
+    min-height: 237px;
+    font-size: 0.86rem;
+  }
+  .detalle-agente {
+    font-size: 0.83rem;
+    padding: 13px;
+    margin-top: 15px;
+    gap: 8px;
+  }
+  .etapas-simulacion {
+    margin-top: 17px;
+    gap: 2px;
+  }
+  .etapas-simulacion li {
+    font-size: 0.71rem;
+    gap: 5px;
+    padding-inline: 4px;
+  }
+  .cabecera-simulador {
+    font-size: 0.86rem;
+    padding-block: 14px;
+  }
+  .cabecera-simulador span {
+    gap: 5px;
+  }
+  .contenido-simulador h3 {
+    font-size: 0.98rem;
+  }
+  .acciones-simulador span {
+    font-size: 0.7rem;
+  }
+  .acciones-simulador .enlace-principal {
+    gap: 6px;
+    font-size: 0.81rem;
+    padding-inline: 13px;
+  }
+  .cabecera-simulador small {
+    font-size: 0.66rem;
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 386px) {
+  .etapas-simulacion li {
+    flex-direction: column;
+  }
+  .etapas-simulacion::before {
+    top: 10px;
+  }
+  .acciones-simulador > span {
+    width: 100%;
+  }
+  .acciones-simulador:has(span) .enlace-principal {
+    width: 100%;
+  }
+  .opciones-simulacion button {
+    font-size: 0.72rem;
+  }
+}

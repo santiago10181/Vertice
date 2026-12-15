@@ -1,0 +1,151 @@
+/* Tailwind, tipografía, paleta de marca y accesibilidad global. */
+@import 'tailwindcss';
+
+/* Manrope se sirve desde el sitio, sin peticiones a un proveedor externo. */
+@font-face {
+  font-family: Manrope;
+  src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@theme {
+  --color-marca-oscuro: #0b132b;
+  --color-marca-azul: #106776;
+  --color-marca-tinta: #1c2541;
+  --color-marca-acento: #5bc0be;
+  --color-marca-acento-activo: #88e1df;
+  --color-marca-claro: #f4f7f8;
+  --color-marca-fondo: #f4f7f8;
+  --color-marca-secundario: #3a506b;
+  --font-sans: Manrope, system-ui, sans-serif;
+  --font-titular: var(--font-sans);
+  --ease-enfasis: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Colores compartidos por los bloques escritos en CSS. */
+:root {
+  --tinta: #091c38;
+  --azul: #0c3455;
+  --azul-petroleo: #086972;
+  --texto-secundario: #3a506b;
+  --turquesa: #5ed9d2;
+  --borde: #d1dee1;
+  --fondo-suave: #edf6f6;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  main:focus {
+    outline: 0;
+    box-shadow: none;
+  }
+  body {
+    color: var(--color-marca-oscuro);
+    background: var(--color-marca-fondo);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marca-azul);
+    outline-offset: 4px;
+    box-shadow: 0 0 0 2px white;
+  }
+  .sobre-oscuro :focus-visible {
+    outline-color: var(--color-marca-acento);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@keyframes revelar-servicio {
+  from {
+    opacity: 0.4;
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@utility animar-imagen-servicio {
+  animation: revelar-servicio 480ms ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animar-imagen-servicio {
+    animation: none !important;
+  }
+}
+
+/* Las utilidades de texto comparten tamaño, peso, interlineado y espaciado. */
+@utility texto-titulo {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 1.15;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
+@utility texto-titulo-tarjeta {
+  font-size: clamp(1.375rem, 2.15vw, 1.875rem);
+  line-height: 1.2;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+@utility texto-titulo-beneficio {
+  font-size: clamp(1.0625rem, 1.25vw, 1.125rem);
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+@utility texto-cuerpo {
+  font-size: clamp(1rem, 1.25vw, 1.125rem);
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+}
+@utility texto-pequeno {
+  font-size: clamp(0.875rem, 1.1vw, 1rem);
+  line-height: 1.5;
+}
+@utility texto-etiqueta {
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+@utility texto-cifra {
+  font-size: clamp(4.25rem, 9.5vw, 8.4375rem);
+  line-height: 1;
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  font-variant-numeric: tabular-nums;
+}
+@utility texto-cifra-compacta {
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+  line-height: 1;
+  font-weight: 560;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+@utility texto-destacado {
+  font-size: clamp(1.625rem, 4vw, 3.125rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}

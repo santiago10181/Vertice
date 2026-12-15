@@ -1,0 +1,160 @@
+/* Cabeceras, fotografías y texto compartidos por las páginas interiores y la portada. */
+.antetitulo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(0.68rem, 0.84vw, 0.79rem);
+  font-weight: 740;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: var(--azul-petroleo);
+}
+.antetitulo::before {
+  content: '';
+  width: 34px;
+  height: 2px;
+  background: var(--turquesa);
+  flex: none;
+}
+.introduccion {
+  font-size: clamp(1rem, 1.29vw, 1.23rem);
+  line-height: 1.62;
+  color: var(--texto-secundario);
+  letter-spacing: -0.012em;
+  font-weight: 460;
+}
+.cabecera-pagina {
+  background:
+    radial-gradient(ellipse at 100% 10%, #c6e8e7, transparent 69%),
+    linear-gradient(120deg, #fff, #edf4f5);
+  border-bottom: 1px solid var(--borde);
+}
+.contenido-cabecera {
+  padding-block: clamp(54px, 5.5vw, 92px);
+}
+.contenido-cabecera[data-photo='true'] {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  align-items: center;
+  gap: 5vw;
+}
+.cabecera-pagina h1,
+.franja-fotografica h1 {
+  margin-block: 23px;
+  max-width: 20ch;
+  color: inherit;
+  font-size: clamp(2.35rem, 4.8vw, 5rem);
+  font-weight: 540;
+  line-height: 1.08;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.cabecera-pagina .introduccion {
+  max-width: 43em;
+}
+.cabecera-pagina .enlace-texto {
+  margin-top: 24px;
+}
+.foto-cabecera {
+  position: relative;
+  min-height: 350px;
+  align-self: stretch;
+  border-radius: 24px;
+  overflow: hidden;
+}
+.foto-cabecera img {
+  position: absolute;
+  inset: 0;
+}
+
+/* Portada y cierre de las fichas editoriales de servicios. */
+.franja-fotografica {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--tinta);
+  color: white;
+}
+.franja-fotografica .contenedor {
+  padding-block: clamp(76px, 8.6vw, 150px);
+}
+.franja-fotografica .titulo-seccion {
+  max-width: 21ch;
+  margin: 0;
+}
+.franja-fotografica .enlace-principal {
+  margin-top: 32px;
+}
+.franja-fotografica > img,
+.franja-fotografica::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.franja-fotografica::after {
+  content: '';
+  background: linear-gradient(90deg, #05183bf7, #07275bc9 48%, #1754b438);
+}
+.franja-fotografica .introduccion {
+  color: #eff5ff;
+  max-width: 32em;
+}
+.franja-fotografica .antetitulo,
+.seccion-editorial.sobre-oscuro .antetitulo {
+  color: var(--turquesa);
+}
+
+/* Cuerpo compartido por equipo, servicios y artículos. */
+.seccion-editorial {
+  background: white;
+  padding-block: clamp(54px, 5.6vw, 96px);
+}
+.seccion-editorial.sobre-oscuro {
+  background: linear-gradient(112deg, #071d48, #10435a);
+  color: white;
+}
+.seccion-editorial:not(.sobre-oscuro) + .seccion-editorial:not(.sobre-oscuro) {
+  border-top: 1px solid var(--borde);
+}
+.seccion-editorial .texto-titulo {
+  letter-spacing: -0.05em;
+}
+.seccion-editorial img {
+  border-radius: inherit;
+}
+.seccion-editorial .texto-cuerpo {
+  color: #364d70;
+}
+.seccion-editorial.sobre-oscuro .texto-cuerpo {
+  color: #e2ecff;
+}
+.seccion-editorial h3 {
+  color: var(--tinta);
+}
+.seccion-editorial article p.texto-cuerpo,
+.seccion-editorial article .texto-cuerpo p {
+  line-height: 1.85;
+}
+@media (max-width: 900px) {
+  .contenido-cabecera[data-photo='true'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .foto-cabecera {
+    aspect-ratio: 16/9;
+    min-height: 0;
+    width: 100%;
+    min-width: 0;
+  }
+  .franja-fotografica::after {
+    background: linear-gradient(95deg, #061834ec, #06275ba6);
+  }
+}
+
+@media (max-width: 600px) {
+  .cabecera-pagina h1,
+  .franja-fotografica h1 {
+    font-size: clamp(1.97rem, 9.05vw, 2.65rem);
+  }
+}
