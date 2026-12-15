@@ -1,0 +1,101 @@
+/* Selector de servicios para Inicio y el catálogo completo. */
+.soluciones {
+  padding-block: clamp(42px, 5.8vw, 105px);
+}
+.cabecera-catalogo {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 40px;
+}
+.cabecera-catalogo .titulo-seccion {
+  margin-bottom: 0;
+}
+.cabecera-catalogo .enlace-texto {
+  border-bottom: 1px solid var(--azul-petroleo);
+}
+.catalogo {
+  display: grid;
+  grid-template-columns: 43% minmax(0, 1fr);
+  gap: clamp(42px, 6vw, 105px);
+  align-items: center;
+}
+.catalogo figure {
+  border-radius: 14px;
+  aspect-ratio: 1;
+  overflow: clip;
+  background: #dbedea;
+}
+.catalogo li {
+  border-bottom: 1px solid var(--borde);
+}
+.catalogo li button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 32px 1fr 22px;
+  align-items: center;
+  gap: 10px;
+  padding-block: 22px;
+  text-align: left;
+  font-size: clamp(1.17rem, 1.84vw, 1.8rem);
+  font-weight: 590;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+.catalogo li button:is(:hover, [aria-pressed='true']),
+.catalogo li small {
+  color: var(--azul-petroleo);
+}
+.catalogo li svg {
+  max-width: 100%;
+  transition: transform 0.25s;
+}
+.catalogo li [aria-pressed='true'] svg {
+  transform: rotate(180deg);
+}
+.catalogo li small {
+  font-size: 0.85rem;
+  font-weight: 730;
+}
+.catalogo li > div {
+  padding: 0 10px 17px 42px;
+  color: var(--texto-secundario);
+  font-size: 1.01rem;
+  line-height: 1.65;
+}
+.catalogo li .enlace-texto {
+  margin-top: 10px;
+  text-align: left;
+  justify-content: start;
+}
+@media (max-width: 900px) {
+  .catalogo figure {
+    aspect-ratio: 16/8;
+  }
+  .cabecera-catalogo {
+    margin-bottom: 26px;
+  }
+  .catalogo {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 0;
+    gap: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .catalogo li > div {
+    padding-left: 0;
+    font-size: 0.959rem;
+  }
+  .catalogo li button {
+    grid-template-columns: 21px 1fr 20px;
+    font-size: 1.125rem;
+    padding-block: 19px;
+  }
+  .catalogo li button span,
+  .catalogo li .enlace-texto {
+    overflow-wrap: anywhere;
+  }
+}

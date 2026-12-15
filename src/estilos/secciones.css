@@ -1,0 +1,122 @@
+/* Espacios, columnas comunes y bloque Nuestro enfoque. Las columnas se apilan en móvil. */
+.espacio-seccion {
+  padding-block: clamp(70px, 7.8vw, 135px);
+}
+.titulo-seccion {
+  font-size: clamp(2.25rem, 3.85vw, 3.94rem);
+  line-height: 1.1;
+  font-weight: 550;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+  margin-block: 21px;
+}
+.columnas-demostracion,
+.columnas-calculadora,
+.seccion-enfoque,
+.columnas-proyecto {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 42% minmax(0, 1fr);
+  gap: clamp(44px, 6.4vw, 104px);
+}
+.columnas-calculadora {
+  padding-block: clamp(68px, 6.6vw, 100px);
+}
+.cabecera-sitio[data-home='true'] + main {
+  background: white;
+}
+.seccion-enfoque {
+  background: white;
+  grid-template-columns: 0.94fr 1.06fr;
+}
+.foto-enfoque {
+  align-self: stretch;
+  position: relative;
+  min-height: 450px;
+}
+.foto-enfoque img {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+}
+.seccion-enfoque ol {
+  margin-top: 28px;
+  display: grid;
+}
+.seccion-enfoque li {
+  display: flex;
+  gap: 18px;
+  border-top: 1px solid var(--borde);
+  padding-block: 16px;
+}
+.seccion-enfoque li span {
+  color: var(--azul);
+  font-size: 0.9rem;
+  font-weight: 760;
+  padding-top: 3px;
+}
+.seccion-enfoque li h3 {
+  font-size: 1.1rem;
+  font-weight: 740;
+  letter-spacing: -0.025em;
+}
+.seccion-enfoque li p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--texto-secundario);
+  margin-top: 4px;
+}
+.seccion-enfoque .enlace-texto {
+  margin-top: 6px;
+}
+@media (max-width: 1120px) {
+  .columnas-demostracion {
+    grid-template-columns: 40% minmax(0, 1fr);
+  }
+  .columnas-demostracion,
+  .columnas-calculadora,
+  .columnas-proyecto {
+    gap: 4vw;
+  }
+}
+
+@media (max-width: 900px) {
+  .columnas-demostracion,
+  .columnas-calculadora,
+  .seccion-enfoque,
+  .columnas-proyecto {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+    max-width: 680px;
+  }
+  .titulo-seccion {
+    max-width: 15em;
+  }
+  .espacio-seccion {
+    padding-block: 62px;
+  }
+  .foto-enfoque {
+    min-height: auto;
+    aspect-ratio: 16/10;
+    order: 1;
+  }
+}
+
+@media (max-width: 590px) {
+  .espacio-seccion {
+    padding-block: 50px;
+  }
+  .titulo-seccion {
+    font-size: clamp(1.95rem, 8.35vw, 2.4rem);
+    margin-block: 16px;
+  }
+  .columnas-demostracion,
+  .columnas-calculadora,
+  .seccion-enfoque,
+  .columnas-proyecto {
+    gap: 23px;
+  }
+  .introduccion {
+    font-size: 0.98rem;
+  }
+}

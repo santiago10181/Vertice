@@ -1,0 +1,90 @@
+/* Formulario y vista de lectura del resumen, presentes en todas las páginas. */
+.seccion-proyecto {
+  background: linear-gradient(115deg, #e8f4f2, #d2e9e9);
+  border-block: 1px solid var(--borde);
+}
+.seccion-proyecto .enlace-principal {
+  margin-top: 22px;
+}
+.formulario-proyecto {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  background: white;
+  border: 1px solid #d6e3f5;
+  box-shadow: 0 15px 56px -16px #1a479420;
+  border-radius: 14px;
+  padding: clamp(24px, 2.9vw, 46px);
+}
+.formulario-proyecto label {
+  font-size: 0.925rem;
+  font-weight: 550;
+}
+.formulario-proyecto :is(select, textarea) {
+  background-color: #f8fbff;
+  border: 1px solid #bacde7;
+  border-radius: 10px;
+  margin-top: 8px;
+  padding: 12px;
+  width: 100%;
+  color: var(--tinta);
+  line-height: 1.5;
+  min-height: 47px;
+  font-size: 1rem;
+}
+.formulario-proyecto textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+.formulario-proyecto textarea::placeholder {
+  color: #586c88;
+}
+.formulario-proyecto label:not(:first-child) {
+  margin-top: 17px;
+}
+.formulario-proyecto .incluir-estimacion {
+  font-weight: 540;
+  font-size: 0.873rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #3d5376;
+}
+.incluir-estimacion input {
+  accent-color: var(--azul);
+  height: 18px;
+  width: 18px;
+  margin-top: 2px;
+  flex: none;
+}
+.formulario-proyecto p {
+  font-size: 0.8rem;
+  color: #4e6485;
+  margin-top: 13px;
+}
+.acciones-proyecto {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 12px;
+}
+.acciones-proyecto > * {
+  display: flex;
+  gap: 7px;
+  font-weight: 680;
+  font-size: 0.9rem;
+  color: var(--azul-petroleo);
+  align-items: center;
+  min-height: 42px;
+}
+@media (max-width: 900px) {
+  .columnas-proyecto .introduccion {
+    max-width: 35rem;
+  }
+}
+
+@media (max-width: 590px) {
+  .formulario-proyecto {
+    padding: 21px;
+  }
+}

@@ -1,0 +1,84 @@
+/* Animaciones de texto, fotografías y secciones. Se desactivan con movimiento reducido. */
+:root {
+  --curva-movimiento: cubic-bezier(0.22, 1, 0.36, 1);
+  --duracion-entrada: 650ms;
+  --duracion-zoom: 1400ms;
+  --duracion-aparicion: 620ms;
+  --distancia-entrada: 14px;
+}
+
+@keyframes acercar-foto {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+@keyframes entrada {
+  from {
+    opacity: 0.35;
+    transform: translateY(var(--distancia-entrada));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes revelar-seccion {
+  from {
+    opacity: 0.55;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Las portadas fotográficas de servicios conservan su zoom interno. */
+  .zoom-foto {
+    animation: acercar-foto var(--duracion-zoom) var(--curva-movimiento) both;
+    transform-origin: 65% 50%;
+  }
+  .entrada {
+    animation: entrada var(--duracion-entrada) var(--curva-movimiento) var(--retraso-entrada, 0ms)
+      backwards;
+  }
+  .entrada-1 {
+    --retraso-entrada: 70ms;
+  }
+  .entrada-2 {
+    --retraso-entrada: 140ms;
+  }
+  .entrada-3 {
+    --retraso-entrada: 210ms;
+  }
+  .entrada-4 {
+    --retraso-entrada: 280ms;
+  }
+
+  /* El observador añade el atributo una sola vez, al entrar en el área visible.
+     El contenido sigue visible si se desactiva JavaScript. */
+  [data-motion-revealed] {
+    animation: revelar-seccion var(--duracion-aparicion) var(--curva-movimiento);
+  }
+  /* Nunca retrasar la lectura o la interacción al navegar por teclado/anclas. */
+  .entrada:focus-within,
+  [data-motion-revealed]:focus-within,
+  [data-motion-revealed]:target {
+    animation: none;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom-foto,
+  .entrada,
+  [data-motion-revealed] {
+    animation: none !important;
+    transform: none;
+    opacity: 1;
+  }
+}
