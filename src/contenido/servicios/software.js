@@ -43,10 +43,13 @@ export const software = {
         'Desde entender el problema hasta construir y validar la solución, conectamos las necesidades del negocio con decisiones técnicas sostenibles.',
       cifras: [
         {
-          etiqueta: 'Áreas de aplicación: plataformas web, productos digitales e integraciones.',
+          etiqueta: 'Tipos de soluciones: plataformas web, productos digitales e integraciones.',
           valor: '03',
         },
-        { etiqueta: 'Un enfoque integrado, desde el diseño hasta el despliegue.', valor: '01' },
+        {
+          etiqueta: 'Etapas de trabajo: diagnóstico, diseño, desarrollo y validación para el despliegue.',
+          valor: '04',
+        },
       ],
     },
     reto: {
